@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+/*
+ * KhataDesk design tokens (plan §5.3).
+ * Primary is a deep retail-trust green; amber marks low stock; destructive red
+ * marks overdue / voided. Status is always icon + text, never colour alone.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f7f6;
+  --foreground: #14201c;
+  --surface: #ffffff;
+  --surface-muted: #f1f4f2;
+  --border: #dde3e0;
+  --border-strong: #c3cdc8;
+  --muted: #5d6b66;
+
+  --primary: #0f766e;
+  --primary-hover: #115e56;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e6f4f1;
+
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --destructive: #b91c1c;
+  --destructive-soft: #fee2e2;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d1512;
+    --foreground: #e7efec;
+    --surface: #131d19;
+    --surface-muted: #1a2622;
+    --border: #24332e;
+    --border-strong: #334740;
+    --muted: #94a8a1;
+
+    --primary: #2dd4bf;
+    --primary-hover: #14b8a6;
+    --primary-foreground: #04211d;
+    --primary-soft: #10322d;
+
+    --accent: #fbbf24;
+    --accent-soft: #3a2c0a;
+    --destructive: #f87171;
+    --destructive-soft: #3b1414;
+    --success: #4ade80;
+    --success-soft: #10301c;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --radius-kd: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus ring everywhere — WCAG 2.1 AA keyboard path (NFR-10). */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Numeric alignment for money columns. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Screen-reader-only text (skip link, table captions). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/*
+ * Print stylesheet (plan §19): A4 reports and 80mm receipts.
+ * Hide app chrome; expand content to the full sheet.
+ */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .print-area {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}
+
+/* 80mm thermal receipt width. */
+@media print {
+  body.receipt-80mm {
+    width: 80mm;
+  }
 }
