@@ -11,4 +11,5 @@ next-env.d.ts
 .DS_Store
 .vercel
 test-results/
+test-results.json
 playwright-report/
